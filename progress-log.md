@@ -1,16 +1,12 @@
-# Progress Log
-
-## Completed
-- Step 1: Project setup
+# ## Completed
+- Step 1: Project setup ✅
+- Step 2: Database schema, seed data, types ✅
+- Step 3: Authentication and roles ✅
 
 ## In progress
-Step 2: Database tables and seed data
+Step 4: Items (shown as "Products")
 
-## Decisions made
-- Database: local PostgreSQL (database name: inventory_tracker)
-- Driver: node-postgres (`pg`) with plain SQL, no ORM
-- Connection via DATABASE_URL in .env.local; .env.example committed
-- Next.js 16 has Cache Components enabled, so no `export const dynamic` in route files
-
-## Known issues
-(none)
+## Decisions made (add)
+- Auth: bcryptjs + jose, signed JWT in httpOnly cookie, 8-hour session
+- proxy.ts protects all routes by default; admin paths listed in ADMIN_PREFIXES
+- API routes must also check the session and role themselves
