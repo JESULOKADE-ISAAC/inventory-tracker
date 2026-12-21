@@ -1,16 +1,24 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
+import LogoutButton from "@/components/LogoutButton";
 
-// Reading cookies is per-request data. Your project has Cache Components
-// enabled, so that part must sit inside <Suspense>.
 async function SessionInfo() {
   const session = await getSession();
   if (!session) redirect("/login");
   return (
-    <p className="mt-2">
-      Signed in as {session.name} ({session.role})
-    </p>
+    <div className="mt-2 flex items-center gap-4">
+      <p>
+        Signed in as {session.name} ({session.role})
+      </p>
+      {session.role === "admin" && (
+        <Link href="/users" className="text-sm text-blue-500 underline">
+          Users
+        </Link>
+      )}
+      <LogoutButton />
+    </div>
   );
 }
 
