@@ -6,12 +6,17 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/health"];
 
 // Only admins may reach these. Add more prefixes as we build admin pages.
-const ADMIN_PREFIXES = ["/users", "/api/users"];
+// Admin-only pages. Write actions on /api/products are checked inside each
+// API route, because staff may read that API but only admins may change it.
+const ADMIN_PATTERNS = [
+  /^\/users(\/.*)?$/,
+  /^\/api\/users(\/.*)?$/,
+  /^\/products\/new$/,
+  /^\/products\/\d+\/edit$/,
+];
 
 function isAdminPath(pathname: string): boolean {
-  return ADMIN_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
+  return ADMIN_PATTERNS.some((pattern) => pattern.test(pathname));
 }
 
 export async function proxy(request: NextRequest) {
